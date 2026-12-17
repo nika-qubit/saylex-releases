@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SayLex — Local-First Bilingual &amp; Proper-Noun Voice Dictation</title>
+  <meta name="description" content="100% local, zero-cloud, cross-platform native voice dictation for CJK+English code-switching and developer proper-noun lexicons." />
+  <style>
+    :root {
+      --bg: #080b14;
+      --surface: #111625;
+      --surface-2: #182035;
+      --border: #25304b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --indigo: #6366f1;
+      --teal: #2dd4bf;
+      --ok: #4ade80;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at 20% 0%, rgba(79,70,229,0.18), transparent 45%),
+                  radial-gradient(circle at 80% 10%, rgba(20,184,166,0.14), transparent 45%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .wrap { max-width: 1020px; margin: 0 auto; padding: 0 24px; }
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 22px 0;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; color: var(--text); }
+    .brand-icon {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: linear-gradient(135deg, #181a28 0%, #4338ca 55%, #14b8a6 100%);
+      display: grid; place-items: center;
+      box-shadow: 0 6px 20px rgba(67,56,202,0.4);
+    }
+    .brand-name { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; }
+    .nav-right { display: flex; align-items: center; gap: 12px; }
+    .lang-btn {
+      background: var(--surface); border: 1px solid var(--border); color: var(--text);
+      border-radius: 999px; padding: 6px 13px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+    }
+    .hero { text-align: center; padding: 56px 0 44px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 5px 14px; border-radius: 999px;
+      background: rgba(45, 212, 191, 0.10); border: 1px solid rgba(45, 212, 191, 0.30);
+      color: #99f6e4; font-size: 12.5px; font-weight: 600; margin-bottom: 18px;
+    }
+    .eyebrow-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 8px rgba(74,222,128,0.8); }
+    h1 {
+      margin: 0 auto 16px; max-width: 780px;
+      font-size: clamp(32px, 5vw, 52px); line-height: 1.12; letter-spacing: -0.03em;
+    }
+    .grad {
+      background: linear-gradient(90deg, #a5b4fc, #2dd4bf);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .lead {
+      margin: 0 auto 30px; max-width: 650px;
+      font-size: 17px; color: var(--muted);
+    }
+    .cta-box {
+      display: inline-flex; flex-direction: column; align-items: center; gap: 10px;
+    }
+    .btn-download {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 14px 28px; border-radius: 13px;
+      background: linear-gradient(135deg, #4f46e5, #0d9488);
+      color: #fff; text-decoration: none; font-size: 16px; font-weight: 700;
+      box-shadow: 0 10px 30px rgba(79, 70, 229, 0.38);
+      transition: transform 0.1s ease, filter 0.15s ease;
+    }
+    .btn-download:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .detect-note { font-size: 12.5px; color: var(--muted); }
+
+    .grid-3 {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 40px 0 56px;
+    }
+    @media (max-width: 780px) { .grid-3 { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 22px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 16px; letter-spacing: -0.01em; }
+    .card p { margin: 0; font-size: 13.5px; color: var(--muted); }
+
+    .downloads {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 18px; padding: 26px 28px; margin-bottom: 60px;
+    }
+    .downloads h2 { margin: 0 0 6px; font-size: 22px; letter-spacing: -0.02em; }
+    .downloads .sub { margin: 0 0 20px; font-size: 13.5px; color: var(--muted); }
+    .dl-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    @media (max-width: 780px) { .dl-grid { grid-template-columns: 1fr; } }
+    .dl-card {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 13px; padding: 18px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+    }
+    .dl-card.recommended { border-color: rgba(45,212,191,0.55); box-shadow: 0 0 0 1px rgba(45,212,191,0.2); }
+    .dl-title { font-size: 15px; font-weight: 700; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .dl-arch { font-size: 12px; color: var(--muted); font-family: ui-monospace, Menlo, monospace; }
+    .pill-rec {
+      font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+      background: rgba(45,212,191,0.16); color: #99f6e4; border: 1px solid rgba(45,212,191,0.35);
+    }
+    .dl-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn-sm {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 7px 12px; border-radius: 8px; text-decoration: none;
+      font-size: 12.5px; font-weight: 600;
+      background: #232d48; color: var(--text); border: 1px solid var(--border);
+    }
+    .btn-sm.primary { background: #4f46e5; border-color: #6366f1; color: #fff; }
+    footer {
+      border-top: 1px solid var(--border); padding: 24px 0 40px;
+      font-size: 12.5px; color: var(--muted);
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="#">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+            <rect x="12.2" y="5" width="7.6" height="12.5" rx="3.8" fill="#f8fafc"/>
+            <path d="M9.4 13.8a6.6 6.6 0 0 0 13.2 0" stroke="#f8fafc" stroke-width="2.1" stroke-linecap="round"/>
+            <line x1="16" y1="20.4" x2="16" y2="25.2" stroke="#f8fafc" stroke-width="2.1" stroke-linecap="round"/>
+            <line x1="12" y1="25.6" x2="20" y2="25.6" stroke="#f8fafc" stroke-width="2.1" stroke-linecap="round"/>
+            <line x1="6.4" y1="9.8" x2="6.4" y2="17.2" stroke="#f8fafc" stroke-width="2.0" stroke-linecap="round"/>
+            <line x1="3.2" y1="11.8" x2="3.2" y2="15.2" stroke="#f8fafc" stroke-width="2.0" stroke-linecap="round"/>
+            <line x1="25.6" y1="9.8" x2="25.6" y2="17.2" stroke="#f8fafc" stroke-width="2.0" stroke-linecap="round"/>
+            <line x1="28.8" y1="11.8" x2="28.8" y2="15.2" stroke="#f8fafc" stroke-width="2.0" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <span class="brand-name">SayLex</span>
+      </a>
+      <div class="nav-right">
+        <button id="langToggle" class="lang-btn">中文 / EN</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow">
+        <span class="eyebrow-dot"></span>
+        <span data-i18n="eyebrow">100% Local · Zero Cloud Upload · Native Rust + SenseVoiceSmall</span>
+      </div>
+      <h1 data-i18n-html="heroTitle">Bilingual Voice Dictation<br/><span class="grad">That Knows Your Lexicon</span></h1>
+      <p class="lead" data-i18n="heroLead">
+        Built for CJK + English code-switching and developer proper nouns. Single-key Right Option / Right Alt trigger, non-activating live caption overlay, and instant auto-paste — all 100% offline.
+      </p>
+      <div class="cta-box">
+        <a id="primaryDownloadBtn" class="btn-download" href="#downloads">Download SayLex</a>
+        <div id="detectNote" class="detect-note">Detecting your OS &amp; architecture...</div>
+      </div>
+    </section>
+
+    <section class="grid-3">
+      <div class="card">
+        <h3 data-i18n="f1Title">Native Bilingual Code-Switching</h3>
+        <p data-i18n="f1Desc">Powered by statically linked SenseVoiceSmall (int8 ONNX) in pure Rust. Effortlessly mixes Chinese, English, Japanese, Korean, and Cantonese with ~80–250ms local CPU inference.</p>
+      </div>
+      <div class="card">
+        <h3 data-i18n="f2Title">Dynamic Proper-Noun Lexicon</h3>
+        <p data-i18n="f2Desc">Maps phonetic misrecognitions (e.g. Chrome → Quorum, kiel → Keel) deterministically, auto-scans local Git repositories for project names, and imports community tech packs in one click.</p>
+      </div>
+      <div class="card">
+        <h3 data-i18n="f3Title">Zero-Friction Menu Bar UX</h3>
+        <p data-i18n="f3Desc">No Dock icon, no Python, no cloud subscriptions. Tap Right Option (macOS) or Right Alt (Windows) — or record any custom shortcut — and watch text paste right into any app.</p>
+      </div>
+    </section>
+
+    <section id="downloads" class="downloads">
+      <h2 data-i18n="dlHeading">Download SayLex</h2>
+      <p class="sub" data-i18n="dlSub">Prebuilt native installers compiled automatically via GitHub Actions across macOS &amp; Windows.</p>
+      <div class="dl-grid">
+        <div class="dl-card" id="card-macos-arm64">
+          <div>
+            <div class="dl-title">
+              <span>macOS (Apple Silicon)</span>
+              <span class="pill-rec" style="display:none;" data-i18n="recPill">Recommended</span>
+            </div>
+            <div class="dl-arch">aarch64-apple-darwin · M1 / M2 / M3 / M4</div>
+          </div>
+          <div class="dl-actions">
+            <a class="btn-sm primary" href="https://github.com/nika-qubit/saylex-releases/releases/latest/download/saylex-macos-arm64.dmg">.dmg Installer</a>
+            <a class="btn-sm" href="https://github.com/nika-qubit/saylex-releases/releases/latest/download/saylex-macos-arm64.app.tar.gz">.app.tar.gz</a>
+          </div>
+        </div>
+
+        <div class="dl-card" id="card-macos-x64">
+          <div>
+            <div class="dl-title">
+              <span>macOS (Intel)</span>
+              <span class="pill-rec" style="display:none;" data-i18n="recPill">Recommended</span>
+            </div>
+            <div class="dl-arch">x86_64-apple-darwin · Intel Macs</div>
+          </div>
+          <div class="dl-actions">
+            <a class="btn-sm primary" href="https://github.com/nika-qubit/saylex-releases/releases/latest/download/saylex-macos-x64.dmg">.dmg Installer</a>
+            <a class="btn-sm" href="https://github.com/nika-qubit/saylex-releases/releases/latest/download/saylex-macos-x64.app.tar.gz">.app.tar.gz</a>
+          </div>
+        </div>
+
+        <div class="dl-card" id="card-windows-x64">
+          <div>
+            <div class="dl-title">
+              <span>Windows (64-bit)</span>
+              <span class="pill-rec" style="display:none;" data-i18n="recPill">Recommended</span>
+            </div>
+            <div class="dl-arch">x86_64-pc-windows-msvc · Win 10 / 11</div>
+          </div>
+          <div class="dl-actions">
+            <a class="btn-sm primary" href="https://github.com/nika-qubit/saylex-releases/releases/latest/download/saylex-windows-x64-setup.exe">.exe Setup</a>
+            <a class="btn-sm" href="https://github.com/nika-qubit/saylex-releases/releases/latest/download/saylex-windows-x64.msi">.msi Package</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>SayLex — Say + Lexicon · Private Pre-Release Preview</span>
+      <span>100% Local On-Device ASR · macOS &amp; Windows</span>
+    </footer>
+  </div>
+
+  <script>
+    const I18N = {
+      en: {
+        eyebrow: "100% Local · Zero Cloud Upload · Native Rust + SenseVoiceSmall",
+        heroTitle: 'Bilingual Voice Dictation<br/><span class="grad">That Knows Your Lexicon</span>',
+        heroLead: "Built for CJK + English code-switching and developer proper nouns. Single-key Right Option / Right Alt trigger, non-activating live caption overlay, and instant auto-paste — all 100% offline.",
+        f1Title: "Native Bilingual Code-Switching",
+        f1Desc: "Powered by statically linked SenseVoiceSmall (int8 ONNX) in pure Rust. Effortlessly mixes Chinese, English, Japanese, Korean, and Cantonese with ~80–250ms local CPU inference.",
+        f2Title: "Dynamic Proper-Noun Lexicon",
+        f2Desc: "Maps phonetic misrecognitions (e.g. Chrome → Quorum, kiel → Keel) deterministically, auto-scans local Git repositories for project names, and imports community tech packs in one click.",
+        f3Title: "Zero-Friction Menu Bar UX",
+        f3Desc: "No Dock icon, no Python, no cloud subscriptions. Tap Right Option (macOS) or Right Alt (Windows) — or record any custom shortcut — and watch text paste right into any app.",
+        dlHeading: "Download SayLex",
+        dlSub: "Prebuilt native installers compiled automatically via GitHub Actions across macOS & Windows.",
+        recPill: "Detected",
+        dlPrefix: "Download for",
+        detectPrefix: "Auto-detected:",
+      },
+      zh: {
+        eyebrow: "100% 本地离线 · 零云端上传 · 原生 Rust + SenseVoiceSmall",
+        heroTitle: '专为中英混说打造的<br/><span class="grad">本地专有名词语音听写</span>',
+        heroLead: "原生支持中英日韩粤混说与代码/项目专有名词自动纠偏。单点右侧 Option / 右侧 Alt 极速唤醒、不抢焦点实时字幕浮窗、松手一键上屏——零 Python、零订阅、全程断网可用。",
+        f1Title: "原生中英混说极速引擎",
+        f1Desc: "纯 Rust 静态链接 SenseVoiceSmall (int8 ONNX)，CPU 本地推理仅 ~80–250ms，告别 Whisper 中英混说吞词与错译。",
+        f2Title: "动态专有名词词库",
+        f2Desc: "支持同音错词确定性纠偏（如 Chrome → Quorum、kiel → Keel），自动扫描本地 Git 仓库提取项目术语，并支持一键导入行业词包。",
+        f3Title: "极简菜单栏无感体验",
+        f3Desc: "无 Dock 图标、常驻右上角状态栏、支持交互式自定义任意快捷键与开机自启，结束听写直接贴入任意输入框。",
+        dlHeading: "下载 SayLex",
+        dlSub: "由 GitHub Actions 自动编译的 macOS（Apple Silicon / Intel）与 Windows 独立原生安装包。",
+        recPill: "当前设备推荐",
+        dlPrefix: "下载",
+        detectPrefix: "已自动识别你的设备：",
+      },
+    };
+
+    let lang = (navigator.language || "").toLowerCase().startsWith("zh") ? "zh" : "en";
+
+    function detectPlatform() {
+      const ua = navigator.userAgent || "";
+      const plat = navigator.platform || "";
+      if (/Win/i.test(plat) || /Windows/i.test(ua)) {
+        return { id: "windows-x64", label: "Windows (x64)", url: "https://github.com/nika-qubit/saylex-releases/releases/latest/download/saylex-windows-x64-setup.exe" };
+      }
+      if (/Mac/i.test(plat) || /Macintosh/i.test(ua)) {
+        let isArm = false;
+        try {
+          const canvas = document.createElement("canvas");
+          const gl = canvas.getContext("webgl");
+          const dbg = gl && gl.getExtension("WEBGL_debug_renderer_info");
+          const renderer = dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : "";
+          if (/Apple/i.test(renderer) && !/Intel/i.test(renderer)) isArm = true;
+        } catch (_) {}
+        if (isArm) {
+          return { id: "macos-arm64", label: "macOS Apple Silicon", url: "https://github.com/nika-qubit/saylex-releases/releases/latest/download/saylex-macos-arm64.dmg" };
+        }
+        return { id: "macos-x64", label: "macOS Intel (x64)", url: "https://github.com/nika-qubit/saylex-releases/releases/latest/download/saylex-macos-x64.dmg" };
+      }
+      return { id: "macos-arm64", label: "macOS Apple Silicon", url: "#downloads" };
+    }
+
+    const detected = detectPlatform();
+
+    function renderLang() {
+      const dict = I18N[lang];
+      document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const k = el.dataset.i18n;
+        if (dict[k]) el.textContent = dict[k];
+      });
+      document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+        const k = el.dataset.i18nHtml;
+        if (dict[k]) el.innerHTML = dict[k];
+      });
+      const btn = document.getElementById("primaryDownloadBtn");
+      btn.textContent = `${dict.dlPrefix} ${detected.label}`;
+      btn.href = detected.url;
+      document.getElementById("detectNote").textContent = `${dict.detectPrefix} ${detected.label}`;
+
+      document.querySelectorAll(".dl-card").forEach((c) => {
+        const match = c.id === `card-${detected.id}`;
+        c.classList.toggle("recommended", match);
+        const pill = c.querySelector(".pill-rec");
+        if (pill) pill.style.display = match ? "inline-block" : "none";
+      });
+    }
+
+    document.getElementById("langToggle").addEventListener("click", () => {
+      lang = lang === "zh" ? "en" : "zh";
+      renderLang();
+    });
+
+    renderLang();
+  </script>
+</body>
+</html>
